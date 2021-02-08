@@ -1,3 +1,28 @@
+# Report Contents
+Data | Pivot
+-- | -- 
+[Contents](#contents) | 
+[Users](#Users) | [Users.CreatedTimeline](#UsersCreatedTimeline)
+[Users.ShowUsers](#UsersShowUsers) |
+[Roles](#Roles) | [Roles.CreatedTimeline](#RolesCreatedTimeline)
+[Roles.Hierarchy](#RolesHierarchy) | 
+[Roles.ShowRoles](#RolesShowRoles) |
+[RoleMembers](#RoleMembers) | [RoleMembers.CreatedTimeline](#RoleMembersCreatedTimeline)
+[RolesMembers.ShowGrants](#RolesMembersShowGrants) |
+[Grants](#Grants) | [Grants.Type.Counts](#GrantsTypeCounts), [Grants.Type.Privilege](#GrantsTypePrivilege), [Grants.Role.Privilege](#GrantsRolePrivilege)
+[Grants.Lst.\[ObjectType\]](#GrantsLstObjectType) |
+[Grants.Tbl.\[ObjectType\]](#GrantsTblObjectType) |
+[DB.\[DatabaseName\]](#DBDatabaseName) |
+
+# Contents
+This sheet provides quick access to the contents of this report and provides at-a-glance number of rows in each of the sheet's tables.
+
+Column | Data Type | Purpose
+-- | -- | -- 
+Sheet Name | String | Name of the sheet in the report
+Num Entities | Integer | Number of Entities in that sheet
+Link | Hyperlink | Link to the sheet in the report
+
 # Users
 List of Users and their details.
 
@@ -51,7 +76,7 @@ Owner | | |
 &nbsp; | Days | | 
 &nbsp; | Hours | | 
 &nbsp; | CreatedOn | |
-&nbsp; | | Duration (Average) | 
+&nbsp; | | NumUsers (Count) | 
 &nbsp; | | | DEFAULT_ROLE
 &nbsp; | | | IsSSOEnabled
 
@@ -59,7 +84,6 @@ In this example, we are showing all users created over years by different Owner 
 
 ![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
 [Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
-
 
 # Users.ShowUsers
 List of Users that is a direct result of SHOW USERS command.

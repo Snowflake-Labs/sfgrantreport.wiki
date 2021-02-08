@@ -1,8 +1,65 @@
 # Users
 List of Users and their details.
 
+Produced by running SHOW USERS (https://docs.snowflake.com/en/sql-reference/sql/show-users.html) and DESCRIBE USER (https://docs.snowflake.com/en/sql-reference/sql/desc-user.html) commands. 
+
+Properties in UPPERCASE are documented in ALTER USER (https://docs.snowflake.com/en/sql-reference/sql/alter-user.html) command.
+
+Column | Data Type | Purpose
+-- | -- | -- 
+NAME | String | Name of the user object
+LOGIN_NAME | String | Login name of the user
+Owner | String | Role that owns the user object
+IsSSOEnabled | Boolean | Is user SSO enabled (no password)
+IsObjectIdentifierSpecialCharacters | Boolean | Does user name include special characters that would cause it to need to be quoted
+CreatedOn | Datetime | When user was created on, local time
+CreatedOnUTC | Datetime | When user was created on, UTC time
+FIRST_NAME | String | 
+LAST_NAME | String | 
+MIDDLE_NAME | String | 
+DISPLAY_NAME | String | 
+EMAIL | String | 
+COMMENT | String | 
+DEFAULT_ROLE | String | 
+DEFAULT_NAMESPACE | String | 
+DEFAULT_WAREHOUSE | String | 
+DISABLED | Boolean | 
+MUST_CHANGE_PASSWORD | Boolean | 
+DAYS_TO_EXPIRY | Integer | 
+MINS_TO_BYPASS_MFA | Integer | 
+MINS_TO_BYPASS_NETWORK_POLICY | Integer | 
+MINS_TO_UNLOCK | Integer | 
+SNOWFLAKE_LOCK | String | 
+SNOWFLAKE_SUPPORT | String | 
+EXT_AUTHN_DUO | Boolean | 
+EXT_AUTHN_UID | String | 
+RSA_PUBLIC_KEY_FP | String | 
+RSA_PUBLIC_KEY_2_FP | String | 
+PASSWORD_LAST_SET_TIME | Datetime | 
+PASSWORD_LAST_SET_TIMEUTC | Datetime | 
+
 # Users.CreatedTimeline
 Timeline of User creation.
+
+This sheet uses data in Users sheet as source for pivot table, showing Counts of Roles created by Owners over time. 
+
+Columns | Rows | Values | Filters
+-- | -- | -- | --
+Owner | | | 
+&nbsp; | Years | | 
+&nbsp; | Months | | 
+&nbsp; | Days | | 
+&nbsp; | Hours | | 
+&nbsp; | CreatedOn | |
+&nbsp; | | Duration (Average) | 
+&nbsp; | | | DEFAULT_ROLE
+&nbsp; | | | IsSSOEnabled
+
+In this example, we are showing all users created over years by different Owner roles:
+
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
+
 
 # Users.ShowUsers
 List of Users that is a direct result of SHOW USERS command.

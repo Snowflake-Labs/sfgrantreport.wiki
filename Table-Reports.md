@@ -24,7 +24,7 @@ Num Entities | Integer | Number of Entities in that sheet
 Link | Hyperlink | Link to the sheet in the report
 
 # Users
-List of Users and their details.
+List of Users and their properties.
 
 Produced by running SHOW USERS (https://docs.snowflake.com/en/sql-reference/sql/show-users.html) and DESCRIBE USER (https://docs.snowflake.com/en/sql-reference/sql/desc-user.html) commands. 
 
@@ -32,13 +32,13 @@ Properties in UPPERCASE are documented in ALTER USER (https://docs.snowflake.com
 
 Column | Data Type | Purpose
 -- | -- | -- 
-NAME | String | Name of the user object
-LOGIN_NAME | String | Login name of the user
-Owner | String | Role that owns the user object
-IsSSOEnabled | Boolean | Is user SSO enabled (no password)
-IsObjectIdentifierSpecialCharacters | Boolean | Does user name include special characters that would cause it to need to be quoted
-CreatedOn | Datetime | When user was created on, local time
-CreatedOnUTC | Datetime | When user was created on, UTC time
+NAME | String | Name of the User object
+LOGIN_NAME | String | Login name of the User
+Owner | String | Role that owns this User object
+IsSSOEnabled | Boolean | Is User SSO enabled (no password)
+IsObjectIdentifierSpecialCharacters | Boolean | Does User name include special characters that would cause it to need to be quoted
+CreatedOn | Datetime | When User was created on, local time
+CreatedOnUTC | Datetime | When User was created on, UTC time
 FIRST_NAME | String | 
 LAST_NAME | String | 
 MIDDLE_NAME | String | 
@@ -89,7 +89,59 @@ In this example, we are showing all users created over years by different Owner 
 List of Users that is a direct result of SHOW USERS command.
 
 # Roles
-List of Roles and their details.
+List of Roles and their properties.
+
+Produced by running SHOW ROLES (https://docs.snowflake.com/en/sql-reference/sql/show-roles.html) and combining it with results of SHOW GRANTS TO and SHOW GRANTS ON commands. 
+
+Column | Data Type | Purpose
+-- | -- | -- 
+Name | String | Name of the Role object
+Owner | String | Role that owns this Role object
+Type | String | Type of this role (see [Role Type](#role-type) section below)
+IsInherited | Boolean | Is this role inherited 
+NumAssignedUsers | Integer | Number of Users assigned to this Role
+NumChildRoles | Integer | Number of Roles that this Role contains
+NumParentRoles | Integer | Number of Roles that contain this Role
+AssignedUsers | String | List of Users assigned to this Role
+ChildRoles | String | List of Roles that this Role contains
+ParentRoles | String | List of Roles that contain this Role
+AncestryPaths | String | List of all the unique paths to the parent role
+NumAncestryPaths | Integer | Number of all the unique paths to the parent role
+Comment | String | 
+IsObjectIdentifierSpecialCharacters | String | Does Role name include special characters that would cause it to need to be quoted
+CreatedOn | Datetime | When Role was created on, local time
+CreatedOnUTC | Datetime | When Role was created on, UTC time
+
+## Role Type
+Role type is determined by examining Role Names, hierarchy and grants.
+
+### BuiltIn 
+Set for ACCOUNTADMIN, SECURITYADMIN, USERADMIN, SYSADMIN roles.
+
+### SCIM 
+Set for children of USERADMIN roles that are named OKTA_PROVISIONER, AAD_PROVISIONER and GENERIC_SCIM_PROVISIONER.
+
+### RoleManagement
+Set for children of SECURITYADMIN or USERADMIN roles that are not already classified as SCIM.
+
+### Access and AccessNotUnderSysadmin
+Set to Access if the role Grants include at least one of each:
+* SCHEMA permissions other than USAGE, OWNERSHIP and MONITOR
+* TABLE permisions other than USAGE, OWNERSHIP, REFERENCES or REBUILD
+* VIEW permisions other than USAGE, OWNERSHIP, REFERENCES or REBUILD
+
+If the role is Access but does not roll up to SYSADMIN, set to AccessNotUnderSysadmin.
+
+### Functional and FunctionalNotUnderSysadmin
+Set to Functional is role is not Access and includes at least one USAGE grant on another Role.
+
+If the role is Functional but does not roll up to SYSADMIN, set to FunctionalNotUnderSysadmin.
+
+### NotUnderAccountAdmin
+When none of the above checks succeed and role does not rolls up to ACCOUNTADMIN.
+
+### Unknown 
+When none of the above checks succeed and role rolls up to ACCOUNTADMIN.
 
 # Roles.CreatedTimeline
 Timeline of Role creation.

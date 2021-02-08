@@ -1,0 +1,17 @@
+# Users
+# Users.CreatedTimeline
+# Users.ShowUsers
+# Roles
+# Roles.CreatedTimeline
+# Roles.Hierarchy
+# Roles.ShowRoles
+# RoleMembers
+# RoleMembers.CreatedTimeline
+# RolesMembers.ShowGrants
+# Grants
+# Grants.Type.Counts
+# Grants.Type.Privilege
+# Grants.Role.Privilege
+# Grants.Lst.[ObjectType]
+# Grants.Tbl.[ObjectType]
+# DB.[DatabaseName]

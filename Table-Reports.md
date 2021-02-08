@@ -4,7 +4,7 @@ Data | Pivot
 [Contents](#contents) | 
 [Users](#Users) | [Users.CreatedTimeline](#UsersCreatedTimeline)
 [Users.ShowUsers](#UsersShowUsers) |
-[Roles](#Roles) | [Roles.CreatedTimeline](#RolesCreatedTimeline)
+[Roles](#Roles) | [Role Type](#Role-Type), [Roles.CreatedTimeline](#RolesCreatedTimeline)
 [Roles.Hierarchy](#RolesHierarchy) | 
 [Roles.ShowRoles](#RolesShowRoles) |
 [RoleMembers](#RoleMembers) | [RoleMembers.CreatedTimeline](#RoleMembersCreatedTimeline)
@@ -66,7 +66,7 @@ PASSWORD_LAST_SET_TIMEUTC | Datetime |
 # Users.CreatedTimeline
 Timeline of User creation.
 
-This sheet uses data in Users sheet as source for pivot table, showing Counts of Roles created by Owners over time. 
+This sheet uses data in Users sheet as source for pivot table, showing Counts of Users created by Owners over time. 
 
 Columns | Rows | Values | Filters
 -- | -- | -- | --
@@ -80,7 +80,7 @@ Owner | | |
 &nbsp; | | | DEFAULT_ROLE
 &nbsp; | | | IsSSOEnabled
 
-In this example, we are showing all users created over years by different Owner roles:
+In this example, we are showing all Users created over years by different Owner Roles:
 
 ![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
 [Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
@@ -145,6 +145,26 @@ When none of the above checks succeed and role rolls up to ACCOUNTADMIN.
 
 # Roles.CreatedTimeline
 Timeline of Role creation.
+
+This sheet uses data in Roles sheet as source for pivot table, showing Counts of Roles created by Owners over time. 
+
+Columns | Rows | Values | Filters
+-- | -- | -- | --
+Owner | | | 
+&nbsp; | Years | | 
+&nbsp; | Months | | 
+&nbsp; | Days | | 
+&nbsp; | Hours | | 
+&nbsp; | CreatedOn | |
+&nbsp; | | NumRoles (Count) | 
+&nbsp; | | | DEFAULT_ROLE
+&nbsp; | | | IsSSOEnabled
+
+In this example, we are showing all Roles created over years and months by different Owner Roles:
+
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
+
 
 # Roles.Hierarchy
 Hierarchy of Roles in tabular form.

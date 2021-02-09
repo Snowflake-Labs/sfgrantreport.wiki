@@ -316,7 +316,6 @@ Full Name | String | Full name of the object
 Short Name | String | Short name of the object
 Role Name | String | Role that is being used
 
-The Ta
 In this example, we are showing all Grants for the TABLE Object Type:
 
 ![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)

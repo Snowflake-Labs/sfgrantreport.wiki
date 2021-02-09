@@ -1,4 +1,4 @@
 # SnowGrantReport Home
 
 ## Reports
-[Table Report Docs](Table Report)
+[Table Report Docs](Table Report.md)

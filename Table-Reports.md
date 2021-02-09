@@ -97,16 +97,16 @@ Column | Data Type | Purpose
 -- | -- | -- 
 Name | String | Name of the Role object
 Owner | String | Role that owns this Role object
-Type | String | Type of this role (see [Role Type](#role-type) section below)
-IsInherited | Boolean | Is this role inherited 
+Type | String | Type of this Role (see [Role Type](#role-type) section below)
+IsInherited | Boolean | Is this Role inherited 
 NumAssignedUsers | Integer | Number of Users assigned to this Role
 NumChildRoles | Integer | Number of Roles that this Role contains
 NumParentRoles | Integer | Number of Roles that contain this Role
 AssignedUsers | String | List of Users assigned to this Role
 ChildRoles | String | List of Roles that this Role contains
 ParentRoles | String | List of Roles that contain this Role
-AncestryPaths | String | List of all the unique paths to the parent role
-NumAncestryPaths | Integer | Number of all the unique paths to the parent role
+AncestryPaths | String | List of all the unique paths to the parent Role
+NumAncestryPaths | Integer | Number of all the unique paths to the parent Role
 Comment | String | 
 IsObjectIdentifierSpecialCharacters | String | Does Role name include special characters that would cause it to need to be quoted
 CreatedOn | Datetime | When Role was created on, local time
@@ -157,17 +157,25 @@ Owner | | |
 &nbsp; | Hours | | 
 &nbsp; | CreatedOn | |
 &nbsp; | | NumRoles (Count) | 
-&nbsp; | | | DEFAULT_ROLE
-&nbsp; | | | IsSSOEnabled
+&nbsp; | | | Type
 
 In this example, we are showing all Roles created over years and months by different Owner Roles:
 
 ![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
 [Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
 
-
 # Roles.Hierarchy
 Hierarchy of Roles in tabular form.
+
+Column | Data Type | Purpose
+-- | -- | -- 
+Name | String | Name of the Role object
+GrantedTo | String | Role that this Role object is granted to
+DirectAncestry | String | TODO
+AncestryPaths | String | List of all the unique paths to the parent Role
+NumAncestryPaths | Integer | Number of all the unique paths to the parent Role
+ImportantAncestor | String | TODO
+Type | String | Type of this Role (see [Role Type](#role-type) section below)
 
 # Roles.ShowRoles
 List of Roles that is a direct result of SHOW ROLES command.
@@ -175,8 +183,35 @@ List of Roles that is a direct result of SHOW ROLES command.
 # RoleMembers
 Members of Roles (other Roles and Users).
 
+Column | Data Type | Purpose
+-- | -- | -- 
+Name | String | Name of the Role being granted
+ObjectType | String | Type of the object being granted (ROLE or USER)
+GrantedTo | String | Role or User is being granted to the Role
+GrantedBy | String | Role doing the granting
+CreatedOn | Datetime | When Role Membership was created on, local time
+CreatedOnUTC | Datetime | When Role Membership was created on, UTC time
+
 # RoleMembers.CreatedTimeline
-Timeline of Role Member assignment/creation.
+Timeline of Role Member assignment.
+
+This sheet uses data in RoleMembers sheet as source for pivot table, showing Counts of Roles and Users assigned by GrantedBy over time. 
+
+Columns | Rows | Values | Filters
+-- | -- | -- | --
+GrantedBy | | | 
+&nbsp; | Years | | 
+&nbsp; | Months | | 
+&nbsp; | Days | | 
+&nbsp; | Hours | | 
+&nbsp; | CreatedOn | |
+&nbsp; | | NumMembers (Count) | 
+&nbsp; | | | ObjectType
+
+In this example, we are showing all Users created over years and months by different granting Roles:
+
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
 
 # RolesMembers.ShowGrants
 List of Role Members that is a direct result of SHOW GRANTS OF command.
@@ -184,20 +219,106 @@ List of Role Members that is a direct result of SHOW GRANTS OF command.
 # Grants
 List of Grants from SHOW GRANTS TO and SHOW GRANTS ON commands.
 
+Column | Data Type | Purpose
+-- | -- | -- 
+Privilege | String | Name of the Privilege being granted
+ObjectType | String | Type of the object that the Privilege is being granted on
+ObjectName | String | Full name of the object that the Privilege is being granted on
+GrantedTo | String | Role that the Privilege is being granted to
+DBName | String | Name of Database if the object is inside of one
+SchemaName | String | Name of Schema if the object is inside of one
+EntityName | String | Short name of the object that the Privilege is being granted on
+GrantedBy | String | Role doing the granting
+WithGrantOption | Bool | Is the Privilege granted with Grant Option 
+CreatedOn | Datetime | When Grant was created on, local time
+CreatedOnUTC | Datetime | When Grant was created on, UTC time
+
 # Grants.Type.Counts
 Pivot table of Grants showing Counts by Object Type/Object Name/Privilege/Granted To.
+
+Columns | Rows | Values | Filters
+-- | -- | -- | --
+&nbsp; | | | 
+&nbsp; | ObjectType | | 
+&nbsp; | ObjectName | | 
+&nbsp; | Privilege | | 
+&nbsp; | GrantedTo | | 
+&nbsp; | | NumGrants (Count) | 
+&nbsp; | | | GrantedBy
+
+In this example, we are showing all Grants granted by specific Role to, grouped by Object Type and Object being granted on:
+
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Type.Counts.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Type.Counts.png?raw=true)
 
 # Grants.Type.Privilege
 Pivot of Grants showing Counts of Privileges by Object Name/Granted To.
 
+Columns | Rows | Values | Filters
+-- | -- | -- | --
+Privilege | | | 
+&nbsp; | ObjectName | | 
+&nbsp; | GrantedTo | | 
+&nbsp; | | NumGrants (Count) | 
+&nbsp; | | | GrantedBy
+&nbsp; | | | ObjectType
+
+In this example, we are showing all Grants granted to specific Object Type, grouped by Object being granted and showing distinct Privileges:
+
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
+
 # Grants.Role.Privilege
 Pivot of Grants showing Counts of Privileges by Granted To/Object Type/Object Name.
 
+Columns | Rows | Values | Filters
+-- | -- | -- | --
+Privilege | | | 
+&nbsp; | GrantedTo | | 
+&nbsp; | ObjectType | | 
+&nbsp; | ObjectName | | 
+&nbsp; | | NumGrants (Count) | 
+&nbsp; | | | GrantedBy
+
+In this example, we are showing all Grants granted to specific Roles, filtered by Object Type, showing distinct Privileges on those Objects:
+
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Role.Privilege.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Role.Privilege.png?raw=true)
+
 # Grants.Lst.[ObjectType]
-List of Grants for this specific Object Type. Identical to contents of [Grants](#grants).
+List of Grants for this specific Object Type. Structure is identical that of [Grants](#grants).
 
 # Grants.Tbl.[ObjectType]
 Table of Grants for this specific Object Type, with Roles in the rows and Privileges in columns.
 
+Column | Data Type | Purpose
+-- | -- | -- 
+ObjectType | String | Type of the object that the Privilege is being granted on
+ObjectName | String | Full name of the object that the Privilege is being granted on
+GrantedTo | String | Role that the Privilege is being granted to
+DBName | String | Name of Database if the object is inside of one
+SchemaName | String | Name of Schema if the object is inside of one
+EntityName | String | Short name of the object that the Privilege is being granted on
+Privilege | String | Privilege being granted. X means Granted, X+ means Granted with Grant Option
+
+In this example, we are showing all Grants for the TABLE Object Type:
+
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
+
 # DB.[DatabaseName]
 Single screen view of all permissions in Database, including collapsable groups under each Schema, color-coding of permissions, and popups for long lists of permissions
+
+Column | Data Type | Purpose
+-- | -- | -- 
+Type | String | Type of the object (DATABASE, SCHEMA, TABLE or VIEW)
+Full Name | String | Full name of the object 
+Short Name | String | Short name of the object
+Role Name | String | Role that is being used
+
+The Ta
+In this example, we are showing all Grants for the TABLE Object Type:
+
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)
+

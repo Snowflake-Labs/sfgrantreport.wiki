@@ -5,7 +5,7 @@ Snowflake Grant Report extracts Roles and Grants data from Snowflake and provide
 
 ## Visualizing Role Hierarchy
 Visual representation of Role hierarchy and databases used by those Roles, with Roles color-coded to their type and location within the hierarchy, offering online graph visualization as well PNG, SVG and PDF versions.
-![](blob/master/docs/Hierarchy/ExampleRoleHierarchy.png?raw=true)
+![](../blob/master/docs/Hierarchy/ExampleRoleHierarchy.png?raw=true)
 
 For more information, see [Role Hiearchy Reports](wiki/Role-Hierarchy-Reports).
 

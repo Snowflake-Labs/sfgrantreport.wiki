@@ -11,12 +11,12 @@ For more information, see [Role Hiearchy Reports](wiki/Role-Hierarchy-Reports).
 
 ## Tabular Report
 All Grants for the TABLE Object Type:
-![](../docs/Grants/Grants.Tbl.TABLE.png?raw=true)
+![](../blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
 
 All Grants granted to specific Roles, filtered by Object Type, showing distinct Privileges on those Objects
-![](../docs/Grants/Grants.Type.Privilege.png?raw=true)
+![](../blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
 
 all Roles created over years and months by different Owner Roles:
-![](../docs/Roles/Roles.CreatedTimeline.png?raw=true)
+![](../blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
 
 For more information, see [Table Reports](wiki/Table-Reports).

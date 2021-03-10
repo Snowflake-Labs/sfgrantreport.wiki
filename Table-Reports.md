@@ -82,7 +82,7 @@ Owner | | |
 
 In this example, we are showing all Users created over years by different Owner Roles:
 
-![](../../blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
+![](../blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
 [Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
 
 # Users.ShowUsers

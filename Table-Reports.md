@@ -1,43 +1,3 @@
-# File Types
-Results are in various `SFGrantReport.<prefix>.<connectionname>.<timestamp of report generation>.xlsx` documents as well as in the Output folder\RPT (in various CSV/PNG/SVG/PDF files):
-
-```
-    Directory: C:\snowflake\GrantReport\Reports\myreport
-
-Mode                 LastWriteTime         Length Name
-----                 -------------         ------ ----
-d----            2/2/2021  5:08 PM                DATA
-d----            2/2/2021  5:08 PM                RPT
--a---            2/2/2021  5:08 PM            224 Snowflake.GrantReport.json
--a---            2/2/2021  5:08 PM           1472 StepDurations.csv
--a---            2/2/2021  5:08 PM          11601 SFGrantReport.ACCOUNT.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM         180197 SFGrantReport.ALL.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM          11089 SFGrantReport.DATABASE.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM          24313 SFGrantReport.DBGRANTS.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM          37701 SFGrantReport.Grants.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM           9579 SFGrantReport.INTEGRATION.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM           9301 SFGrantReport.NOTIFICATION_SUBSCRIPTION.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM          17246 SFGrantReport.ROLE.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM          16730 SFGrantReport.SCHEMA.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM        1333324 SFGrantReport.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.html
--a---            2/2/2021  5:08 PM           9309 SFGrantReport.STAGE.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM          12093 SFGrantReport.TABLE.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM          12033 SFGrantReport.USER.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM          66038 SFGrantReport.UsersRoles.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM          13331 SFGrantReport.VIEW.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
--a---            2/2/2021  5:08 PM           9816 SFGrantReport.WAREHOUSE.sfpscogs_dodievich_sso.west-us-2.azure.202102030106.xlsx
-```
-
-... where files with prefix contain:
-
-Prefix | Contains
--- | -- 
-ALL | Contains all tables and associated pivots
-UsersRoles | Contains only [Users](#Users), [Roles](#Roles) and [Roles.Hierarchy] and associated pivots
-Grants | Contains only [Grants](#Grants) and associated pivots
-DBGRANTS | Contains only [DB.\[DatabaseName\]](#DBDatabaseName) tables for each Database Object
-All others | Contains Grants for the object type indicated by prefix in [Grants.Lst.\[ObjectType\]](#GrantsLstObjectType) and [Grants.Tbl.\[ObjectType\]](#GrantsTblObjectType) tables
-
 # Report Contents
 Data | Pivot
 -- | -- 
@@ -66,9 +26,9 @@ Link | Hyperlink | Link to the sheet in the report
 # Users
 List of Users and their properties.
 
-Produced by running [SHOW USERS](https://docs.snowflake.com/en/sql-reference/sql/show-users.html) and [DESCRIBE USER](https://docs.snowflake.com/en/sql-reference/sql/desc-user.html) commands. 
+Produced by running SHOW USERS (https://docs.snowflake.com/en/sql-reference/sql/show-users.html) and DESCRIBE USER (https://docs.snowflake.com/en/sql-reference/sql/desc-user.html) commands. 
 
-Properties in UPPERCASE are documented in [ALTER USER](https://docs.snowflake.com/en/sql-reference/sql/alter-user.html) command.
+Properties in UPPERCASE are documented in ALTER USER (https://docs.snowflake.com/en/sql-reference/sql/alter-user.html) command.
 
 Column | Data Type | Purpose
 -- | -- | -- 
@@ -123,7 +83,7 @@ Owner | | |
 In this example, we are showing all Users created over years by different Owner Roles:
 
 ![](../blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
-[Full Size](../blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
 
 # Users.ShowUsers
 List of Users that is a direct result of SHOW USERS command.
@@ -131,7 +91,7 @@ List of Users that is a direct result of SHOW USERS command.
 # Roles
 List of Roles and their properties.
 
-Produced by running [SHOW ROLES](https://docs.snowflake.com/en/sql-reference/sql/show-roles.html) and combining it with results of SHOW GRANTS TO and SHOW GRANTS ON commands. 
+Produced by running SHOW ROLES (https://docs.snowflake.com/en/sql-reference/sql/show-roles.html) and combining it with results of SHOW GRANTS TO and SHOW GRANTS ON commands. 
 
 Column | Data Type | Purpose
 -- | -- | -- 
@@ -201,8 +161,8 @@ Owner | | |
 
 In this example, we are showing all Roles created over years and months by different Owner Roles:
 
-![](../blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
-[Full Size](../blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
 
 # Roles.Hierarchy
 Hierarchy of Roles in tabular form.
@@ -250,8 +210,8 @@ GrantedBy | | |
 
 In this example, we are showing all Users created over years and months by different granting Roles:
 
-![](../blob/master/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
-[Full Size](../blob/master/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
 
 # RolesMembers.ShowGrants
 List of Role Members that is a direct result of SHOW GRANTS OF command.
@@ -288,8 +248,8 @@ Columns | Rows | Values | Filters
 
 In this example, we are showing all Grants granted by specific Role to, grouped by Object Type and Object being granted on:
 
-![](../blob/master/docs/Grants/Grants.Type.Counts.png?raw=true)
-[Full Size](../blob/master/docs/Grants/Grants.Type.Counts.png?raw=true)
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Type.Counts.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Type.Counts.png?raw=true)
 
 # Grants.Type.Privilege
 Pivot of Grants showing Counts of Privileges by Object Name/Granted To.
@@ -305,8 +265,8 @@ Privilege | | |
 
 In this example, we are showing all Grants granted to specific Object Type, grouped by Object being granted and showing distinct Privileges:
 
-![](../blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
-[Full Size](../blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
 
 # Grants.Role.Privilege
 Pivot of Grants showing Counts of Privileges by Granted To/Object Type/Object Name.
@@ -322,8 +282,8 @@ Privilege | | |
 
 In this example, we are showing all Grants granted to specific Roles, filtered by Object Type, showing distinct Privileges on those Objects:
 
-![](../blob/master/docs/Grants/Grants.Role.Privilege.png?raw=true)
-[Full Size](../blob/master/docs/Grants/Grants.Role.Privilege.png?raw=true)
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Role.Privilege.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Role.Privilege.png?raw=true)
 
 # Grants.Lst.[ObjectType]
 List of Grants for this specific Object Type. Structure is identical that of [Grants](#grants).
@@ -343,8 +303,8 @@ Privilege | String | Privilege being granted. X means Granted, X+ means Granted 
 
 In this example, we are showing all Grants for the TABLE Object Type:
 
-![](../blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
-[Full Size](../blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
 
 # DB.[DatabaseName]
 Single screen view of all permissions in Database, including collapsable groups under each Schema, color-coding of permissions, and popups for long lists of permissions
@@ -358,6 +318,6 @@ Role Name | String | Role that is being used
 
 In this example, we are showing all Grants for the TABLE Object Type:
 
-![](../blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)
-[Full Size](../blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)
+![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)
+[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)
 

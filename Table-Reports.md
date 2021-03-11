@@ -66,9 +66,9 @@ Link | Hyperlink | Link to the sheet in the report
 # Users
 List of Users and their properties.
 
-Produced by running SHOW USERS (https://docs.snowflake.com/en/sql-reference/sql/show-users.html) and DESCRIBE USER (https://docs.snowflake.com/en/sql-reference/sql/desc-user.html) commands. 
+Produced by running [SHOW USERS](https://docs.snowflake.com/en/sql-reference/sql/show-users.html) and [DESCRIBE USER](https://docs.snowflake.com/en/sql-reference/sql/desc-user.html) commands. 
 
-Properties in UPPERCASE are documented in ALTER USER (https://docs.snowflake.com/en/sql-reference/sql/alter-user.html) command.
+Properties in UPPERCASE are documented in [ALTER USER](https://docs.snowflake.com/en/sql-reference/sql/alter-user.html) command.
 
 Column | Data Type | Purpose
 -- | -- | -- 
@@ -123,7 +123,7 @@ Owner | | |
 In this example, we are showing all Users created over years by different Owner Roles:
 
 ![](../blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
-[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
+[Full Size](../blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
 
 # Users.ShowUsers
 List of Users that is a direct result of SHOW USERS command.
@@ -131,7 +131,7 @@ List of Users that is a direct result of SHOW USERS command.
 # Roles
 List of Roles and their properties.
 
-Produced by running SHOW ROLES (https://docs.snowflake.com/en/sql-reference/sql/show-roles.html) and combining it with results of SHOW GRANTS TO and SHOW GRANTS ON commands. 
+Produced by running [SHOW ROLES](https://docs.snowflake.com/en/sql-reference/sql/show-roles.html) and combining it with results of SHOW GRANTS TO and SHOW GRANTS ON commands. 
 
 Column | Data Type | Purpose
 -- | -- | -- 
@@ -201,8 +201,8 @@ Owner | | |
 
 In this example, we are showing all Roles created over years and months by different Owner Roles:
 
-![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
-[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
+![](../blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
+[Full Size](../blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
 
 # Roles.Hierarchy
 Hierarchy of Roles in tabular form.
@@ -250,8 +250,8 @@ GrantedBy | | |
 
 In this example, we are showing all Users created over years and months by different granting Roles:
 
-![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
-[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
+![](../blob/master/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
+[Full Size](../blob/master/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
 
 # RolesMembers.ShowGrants
 List of Role Members that is a direct result of SHOW GRANTS OF command.
@@ -288,8 +288,8 @@ Columns | Rows | Values | Filters
 
 In this example, we are showing all Grants granted by specific Role to, grouped by Object Type and Object being granted on:
 
-![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Type.Counts.png?raw=true)
-[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Type.Counts.png?raw=true)
+![](../blob/master/docs/Grants/Grants.Type.Counts.png?raw=true)
+[Full Size](../blob/master/docs/Grants/Grants.Type.Counts.png?raw=true)
 
 # Grants.Type.Privilege
 Pivot of Grants showing Counts of Privileges by Object Name/Granted To.
@@ -305,8 +305,8 @@ Privilege | | |
 
 In this example, we are showing all Grants granted to specific Object Type, grouped by Object being granted and showing distinct Privileges:
 
-![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
-[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
+![](../blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
+[Full Size](../blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
 
 # Grants.Role.Privilege
 Pivot of Grants showing Counts of Privileges by Granted To/Object Type/Object Name.
@@ -322,8 +322,8 @@ Privilege | | |
 
 In this example, we are showing all Grants granted to specific Roles, filtered by Object Type, showing distinct Privileges on those Objects:
 
-![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Role.Privilege.png?raw=true)
-[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Role.Privilege.png?raw=true)
+![](../blob/master/docs/Grants/Grants.Role.Privilege.png?raw=true)
+[Full Size](../blob/master/docs/Grants/Grants.Role.Privilege.png?raw=true)
 
 # Grants.Lst.[ObjectType]
 List of Grants for this specific Object Type. Structure is identical that of [Grants](#grants).
@@ -343,8 +343,8 @@ Privilege | String | Privilege being granted. X means Granted, X+ means Granted 
 
 In this example, we are showing all Grants for the TABLE Object Type:
 
-![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
-[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
+![](../blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
+[Full Size](../blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
 
 # DB.[DatabaseName]
 Single screen view of all permissions in Database, including collapsable groups under each Schema, color-coding of permissions, and popups for long lists of permissions
@@ -356,8 +356,8 @@ Full Name | String | Full name of the object
 Short Name | String | Short name of the object
 Role Name | String | Role that is being used
 
-In this example, we are showing all Grants for the TABLE Object Type:
+In this example, we are showing all Grants for Schema, Table and View object in a Database:
 
-![](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)
-[Full Size](https://github.com/snowflakedb/snowgrantreport/blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)
+![](../blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)
+[Full Size](../blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)
 

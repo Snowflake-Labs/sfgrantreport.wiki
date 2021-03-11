@@ -10,6 +10,10 @@ The file contains list of all the roles and links to their visual representation
 ![](../blob/master/docs/Hierarchy/ListOfRoles.png?raw=true)
 [Full Size](../blob/master/docs/Hierarchy/ListOfRoles.png?raw=true)
 
+An example hierarchy graph looks like this:
+![](../blob/master/docs/Hierarchy/ExampleRoleHierarchy.png?raw=true)
+[Full Size](../blob/master/docs/Hierarchy/ExampleRoleHierarchy.png?raw=true)
+
 # Online
 
 # SVG

@@ -4,7 +4,7 @@ Snowflake Role-based Access Control (RBAC) offers customers powerful tools to co
 Snowflake Grant Report extracts Roles and Grants data from Snowflake and provides tabular and visual reports on the Role hierarchy and Grant assignments.
 
 ## Sample Reports
-Take a look at examples from [Snowflake Knowledge Exchange](../blob/master/docs/ExampleReports/SnowGrantReport.ske.zip).
+Take a look at examples from [Snowflake Knowledge Exchange](../blob/master/docs/ExampleReports/SnowGrantReport.ske.zip?raw=true).
 
 ## Visualizing Role Hierarchy
 Visual representation of Role hierarchy and databases used by those Roles, with Roles color-coded to their type and location within the hierarchy, offering online graph visualization as well PNG, SVG and PDF versions.

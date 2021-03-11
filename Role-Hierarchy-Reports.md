@@ -39,7 +39,7 @@ Type | Color
 [AccessNotUnderSysadmin](Table-Reports#access-and-accessnotundersysadmin) | azure
 [Functional](Table-Reports#functional-and-functionalnotundersysadmin) | orchid
 [FunctionalNotUnderSysadmin](Table-Reports#functional-and-functionalnotundersysadmin) | plum
-[NotUnderSysadmin](Table-Reports#notundersysadmin) | orange
+[NotUnderAccountAdmin](Table-Reports#notunderaccountadmin) | orange
 
 ## Role Usage
 Role using another Role (via GRANT ROLE ROLE_A TO ROLE ROLE_B) is represented by black connecting arrows.
@@ -65,7 +65,7 @@ In this example, SOP_P_DEMO database is shown to have RBAC_GEN Schema with 7 Tab
 ![](../blob/master/docs/Hierarchy/DatabaseInformation.png?raw=true)
 [Full Size](../blob/master/docs/Hierarchy/DatabaseInformation.png?raw=true)
 
-# GraphViz Text
+# Make Your Own Diagram
 The GraphViz files are located in `Your\RPT\GRAPHVIZ\<Your Role>.gv`. 
 
 You can produce your own output roles by running the following `dot` command:

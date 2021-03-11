@@ -18,7 +18,22 @@ An example hierarchy graph looks like this, incorporating:
 ![](../blob/master/docs/Hierarchy/ExampleRoleHierarchy.png?raw=true)
 [Full Size](../blob/master/docs/Hierarchy/ExampleRoleHierarchy.png?raw=true)
 
-# Online
+# Role Types
+[Role Types](Table-Reports#Role-Type) are color coded in the visual legend:
+
+![](../blob/master/docs/Hierarchy/RoleTypeLegend.png?raw=true)
+[Full Size](../blob/master/docs/Hierarchy/RoleTypeLegend.png?raw=true)
+
+Type | Color
+-- | --
+[BuiltIn](Table-Reports#builtin) | lightgray
+[SCIM](Table-Reports#scim) | beige
+[RoleManagement](Table-Reports#rolemanagement) | wheat
+[Access](Table-Reports#access-and-accessnotundersysadmin) | lightblue
+[AccessNotUnderSysadmin](Table-Reports#access-and-accessnotundersysadmin) | azure
+[Functional](Table-Reports#functional-and-functionalnotundersysadmin) | orchid
+[FunctionalNotUnderSysadmin](Table-Reports#functional-and-functionalnotundersysadmin) | plum
+[NotUnderSysadmin](Table-Reports#notundersysadmin) | orange
 
 # SVG
 

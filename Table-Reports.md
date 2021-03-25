@@ -122,8 +122,8 @@ Owner | | |
 
 In this example, we are showing all Users created over years by different Owner Roles:
 
-![](../blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
-[Full Size](../blob/master/docs/Users/Users.CreatedTimeline.png?raw=true)
+![](../blob/main/docs/Users/Users.CreatedTimeline.png?raw=true)
+[Full Size](../blob/main/docs/Users/Users.CreatedTimeline.png?raw=true)
 
 # Users.ShowUsers
 List of Users that is a direct result of SHOW USERS command.
@@ -201,8 +201,8 @@ Owner | | |
 
 In this example, we are showing all Roles created over years and months by different Owner Roles:
 
-![](../blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
-[Full Size](../blob/master/docs/Roles/Roles.CreatedTimeline.png?raw=true)
+![](../blob/main/docs/Roles/Roles.CreatedTimeline.png?raw=true)
+[Full Size](../blob/main/docs/Roles/Roles.CreatedTimeline.png?raw=true)
 
 # Roles.Hierarchy
 Hierarchy of Roles in tabular form.
@@ -250,8 +250,8 @@ GrantedBy | | |
 
 In this example, we are showing all Users created over years and months by different granting Roles:
 
-![](../blob/master/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
-[Full Size](../blob/master/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
+![](../blob/main/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
+[Full Size](../blob/main/docs/RoleMembers/RoleMembers.CreatedTimeline.png?raw=true)
 
 # RolesMembers.ShowGrants
 List of Role Members that is a direct result of SHOW GRANTS OF command.
@@ -288,8 +288,8 @@ Columns | Rows | Values | Filters
 
 In this example, we are showing all Grants granted by specific Role to, grouped by Object Type and Object being granted on:
 
-![](../blob/master/docs/Grants/Grants.Type.Counts.png?raw=true)
-[Full Size](../blob/master/docs/Grants/Grants.Type.Counts.png?raw=true)
+![](../blob/main/docs/Grants/Grants.Type.Counts.png?raw=true)
+[Full Size](../blob/main/docs/Grants/Grants.Type.Counts.png?raw=true)
 
 # Grants.Type.Privilege
 Pivot of Grants showing Counts of Privileges by Object Name/Granted To.
@@ -305,8 +305,8 @@ Privilege | | |
 
 In this example, we are showing all Grants granted to specific Object Type, grouped by Object being granted and showing distinct Privileges:
 
-![](../blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
-[Full Size](../blob/master/docs/Grants/Grants.Type.Privilege.png?raw=true)
+![](../blob/main/docs/Grants/Grants.Type.Privilege.png?raw=true)
+[Full Size](../blob/main/docs/Grants/Grants.Type.Privilege.png?raw=true)
 
 # Grants.Role.Privilege
 Pivot of Grants showing Counts of Privileges by Granted To/Object Type/Object Name.
@@ -322,8 +322,8 @@ Privilege | | |
 
 In this example, we are showing all Grants granted to specific Roles, filtered by Object Type, showing distinct Privileges on those Objects:
 
-![](../blob/master/docs/Grants/Grants.Role.Privilege.png?raw=true)
-[Full Size](../blob/master/docs/Grants/Grants.Role.Privilege.png?raw=true)
+![](../blob/main/docs/Grants/Grants.Role.Privilege.png?raw=true)
+[Full Size](../blob/main/docs/Grants/Grants.Role.Privilege.png?raw=true)
 
 # Grants.Lst.[ObjectType]
 List of Grants for this specific Object Type. Structure is identical that of [Grants](#grants).
@@ -343,8 +343,8 @@ Privilege | String | Privilege being granted. X means Granted, X+ means Granted 
 
 In this example, we are showing all Grants for the TABLE Object Type:
 
-![](../blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
-[Full Size](../blob/master/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
+![](../blob/main/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
+[Full Size](../blob/main/docs/Grants/Grants.Tbl.TABLE.png?raw=true)
 
 # DB.[DatabaseName]
 Single screen view of all permissions in Database, including collapsable groups under each Schema, color-coding of permissions, and popups for long lists of permissions
@@ -358,6 +358,6 @@ Role Name | String | Role that is being used
 
 In this example, we are showing all Grants for Schema, Table and View object in a Database:
 
-![](../blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)
-[Full Size](../blob/master/docs/Grants/DB.EXAMPLE.png?raw=true)
+![](../blob/main/docs/Grants/DB.EXAMPLE.png?raw=true)
+[Full Size](../blob/main/docs/Grants/DB.EXAMPLE.png?raw=true)
 

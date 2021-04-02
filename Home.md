@@ -19,6 +19,9 @@ All Grants for the TABLE Object Type:
 All Grants granted to specific Roles, filtered by Object Type, showing distinct Privileges on those Objects
 ![](../blob/main/docs/Grants/Grants.Type.Privilege.png?raw=true)
 
+All Grants for Schema, Table and View object in a Database:
+![](../blob/main/docs/Grants/DB.EXAMPLE.png?raw=true)
+
 all Roles created over years and months by different Owner Roles:
 ![](../blob/main/docs/Roles/Roles.CreatedTimeline.png?raw=true)
 

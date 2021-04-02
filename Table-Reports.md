@@ -257,7 +257,7 @@ In this example, we are showing all Users created over years and months by diffe
 List of Role Members that is a direct result of SHOW GRANTS OF command.
 
 # Grants
-List of Grants from SHOW GRANTS TO and SHOW GRANTS ON commands.
+List of Grants from SHOW GRANTS TO, SHOW GRANTS ON, and SHOW FUTURE GRANTS commands.
 
 Column | Data Type | Purpose
 -- | -- | -- 
@@ -267,7 +267,7 @@ ObjectName | String | Full name of the object that the Privilege is being grante
 GrantedTo | String | Role that the Privilege is being granted to
 DBName | String | Name of Database if the object is inside of one
 SchemaName | String | Name of Schema if the object is inside of one
-EntityName | String | Short name of the object that the Privilege is being granted on
+EntityName | String | Short name of the object that the Privilege is being granted on. If it is brackes like that `<TABLE>`, means Future grant
 GrantedBy | String | Role doing the granting
 WithGrantOption | Bool | Is the Privilege granted with Grant Option 
 CreatedOn | Datetime | When Grant was created on, local time
